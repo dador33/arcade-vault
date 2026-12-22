@@ -1,26 +1,36 @@
-@import "tailwindcss";
+/*
+ * Tailwind sin preflight a propósito: su reset quita estilos del navegador de los
+ * que depende el diseño (p. ej. la negrita de los títulos) y dejaría de verse igual.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Tema Arcade Vault: copia de references/templates/styles.css. Va en `components`
+ * para que las utilidades de Tailwind puedan sobrescribirlo.
+ * Únicas diferencias: las fuentes vienen de next/font (app/layout.tsx) y el keyframe
+ * `pulse` se llama `btn-pulse` para no chocar con `animate-pulse` de Tailwind.
+ */
+@import "./arcade-vault.css" layer(components);
 
+/* Expone los tokens del tema como utilidades: bg-bg-2, text-cyan, font-pixel... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --font-pixel: var(--pixel);
+  --font-mono: var(--mono);
 }
